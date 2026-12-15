@@ -1,0 +1,29 @@
+PROBLEM 3: HASHING – DUPLICATE LEARNER ID DETECTION
+
+Goal:
+Identify learner IDs that appear more than once.
+
+Pseudocode:
+
+FUNCTION FindDuplicateIDs(learnerIDs)
+    CREATE an empty hashSet
+    CREATE an empty duplicateList
+
+    FOR EACH id IN learnerIDs
+        IF hashSet contains id
+            ADD id to duplicateList
+        ELSE
+            ADD id to hashSet
+        END IF
+    END FOR
+
+    RETURN duplicateList
+END FUNCTION
+
+Why this approach?
+A Hash Set helps check whether an ID has already been seen. Its
+average lookup time is O(1), so it avoids comparing every ID with
+all the other IDs.
+
+Time Complexity: Average O(n)
+Space Complexity: O(n)

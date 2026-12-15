@@ -1,0 +1,31 @@
+PROBLEM 1: BINARY SEARCH TREE – LEARNER SEARCH
+
+Goal:
+Find a learner using the learner ID stored in a Binary Search Tree.
+
+Pseudocode:
+
+FUNCTION SearchBST(root, targetID)
+    current = root
+
+    WHILE current is not NULL
+        IF current.learnerID == targetID
+            RETURN current
+        ELSE IF targetID < current.learnerID
+            current = current.left
+        ELSE
+            current = current.right
+        END IF
+    END WHILE
+
+    RETURN NOT_FOUND
+END FUNCTION
+
+Why this approach?
+A Binary Search Tree stores values in an ordered manner. We compare
+the target ID and move only to the left or right subtree. This can
+reduce the number of comparisons when the tree is balanced.
+
+Time Complexity:
+Average: O(log n)
+Worst: O(n)

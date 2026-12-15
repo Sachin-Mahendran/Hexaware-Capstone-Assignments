@@ -1,0 +1,40 @@
+PROBLEM 4: GRAPH – CHECK WHETHER A PATH EXISTS
+
+Goal:
+Check whether one learner is connected to another through shared
+training groups or project connections.
+
+Pseudocode:
+
+FUNCTION IsPathAvailable(graph, start, destination)
+    CREATE an empty queue
+    CREATE an empty visitedSet
+
+    ENQUEUE start
+    ADD start to visitedSet
+
+    WHILE queue is not empty
+        current = DEQUEUE queue
+
+        IF current == destination
+            RETURN TRUE
+        END IF
+
+        FOR EACH neighbor IN graph[current]
+            IF neighbor is not in visitedSet
+                ADD neighbor to visitedSet
+                ENQUEUE neighbor
+            END IF
+        END FOR
+    END WHILE
+
+    RETURN FALSE
+END FUNCTION
+
+Why this approach?
+Breadth-First Search explores connected nodes systematically.
+The visited set prevents the same node from being processed again.
+
+Time Complexity: O(V + E)
+V = Number of vertices
+E = Number of edges

@@ -1,0 +1,35 @@
+PROBLEM 2: TREE – LEVEL ORDER TRAVERSAL
+
+Goal:
+Display all learners in a binary tree level by level.
+
+Pseudocode:
+
+FUNCTION LevelOrderTraversal(root)
+    IF root is NULL
+        RETURN
+    END IF
+
+    CREATE an empty queue
+    ENQUEUE root
+
+    WHILE queue is not empty
+        current = DEQUEUE queue
+        DISPLAY current.learnerName
+
+        IF current.left is not NULL
+            ENQUEUE current.left
+        END IF
+
+        IF current.right is not NULL
+            ENQUEUE current.right
+        END IF
+    END WHILE
+END FUNCTION
+
+Why this approach?
+Level Order Traversal visits nodes level by level. A queue ensures
+that nodes are processed in the same order in which they are added.
+
+Time Complexity: O(n)
+Space Complexity: O(n) in the worst case
