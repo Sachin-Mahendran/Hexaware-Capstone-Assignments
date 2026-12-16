@@ -1,11 +1,110 @@
-PROBLEM 2: TREE – LEVEL ORDER TRAVERSAL
+PROBLEM 2: TREE – TREE TRAVERSALS
 
-Goal:
-Display all learners in a binary tree level by level.
+1. INTRODUCTION
 
-Pseudocode:
+Tree traversal is the process of visiting every node in a tree exactly
+once in a particular order.
 
-FUNCTION LevelOrderTraversal(root)
+The three common Depth-First Search (DFS) traversals are:
+- Preorder Traversal
+- Inorder Traversal
+- Postorder Traversal
+
+Level Order Traversal is another method. It visits nodes level by level
+from left to right and uses a queue.
+
+
+2. PREORDER TRAVERSAL (ROOT – LEFT – RIGHT)
+
+Order:
+1. Visit the root node.
+2. Traverse the left subtree.
+3. Traverse the right subtree.
+
+PSEUDOCODE:
+
+FUNCTION Preorder(root)
+    IF root is NULL
+        RETURN
+    END IF
+
+    DISPLAY root.data
+    Preorder(root.left)
+    Preorder(root.right)
+END FUNCTION
+
+Why this approach?
+Preorder visits the parent node before its children. It is useful when
+we want to process or copy a tree starting from its root.
+
+Time Complexity: O(n)
+Space Complexity: O(h), where h is the height of the tree.
+
+
+3. INORDER TRAVERSAL (LEFT – ROOT – RIGHT)
+
+Order:
+1. Traverse the left subtree.
+2. Visit the root node.
+3. Traverse the right subtree.
+
+PSEUDOCODE:
+
+FUNCTION Inorder(root)
+    IF root is NULL
+        RETURN
+    END IF
+
+    Inorder(root.left)
+    DISPLAY root.data
+    Inorder(root.right)
+END FUNCTION
+
+Why this approach?
+Inorder visits the left side before the root and then the right side.
+For a Binary Search Tree, it displays values in sorted order.
+
+Time Complexity: O(n)
+Space Complexity: O(h), where h is the height of the tree.
+
+
+4. POSTORDER TRAVERSAL (LEFT – RIGHT – ROOT)
+
+Order:
+1. Traverse the left subtree.
+2. Traverse the right subtree.
+3. Visit the root node.
+
+PSEUDOCODE:
+
+FUNCTION Postorder(root)
+    IF root is NULL
+        RETURN
+    END IF
+
+    Postorder(root.left)
+    Postorder(root.right)
+    DISPLAY root.data
+END FUNCTION
+
+Why this approach?
+Postorder visits the child nodes before the parent. It is useful when
+we need to process or delete child nodes before processing the root.
+
+Time Complexity: O(n)
+Space Complexity: O(h), where h is the height of the tree.
+
+
+5. LEVEL ORDER TRAVERSAL (LEVEL BY LEVEL)
+
+Order:
+1. Visit the root node.
+2. Visit all nodes at the next level from left to right.
+3. Continue level by level until all nodes are visited.
+
+PSEUDOCODE:
+
+FUNCTION LevelOrder(root)
     IF root is NULL
         RETURN
     END IF
@@ -15,7 +114,7 @@ FUNCTION LevelOrderTraversal(root)
 
     WHILE queue is not empty
         current = DEQUEUE queue
-        DISPLAY current.learnerName
+        DISPLAY current.data
 
         IF current.left is not NULL
             ENQUEUE current.left
@@ -28,8 +127,12 @@ FUNCTION LevelOrderTraversal(root)
 END FUNCTION
 
 Why this approach?
-Level Order Traversal visits nodes level by level. A queue ensures
-that nodes are processed in the same order in which they are added.
+Level Order Traversal uses a queue to visit nodes in the order they
+are discovered. It is useful for displaying a tree level by level.
 
 Time Complexity: O(n)
-Space Complexity: O(n) in the worst case
+Space Complexity: O(w), where w is the maximum number of nodes
+at any level.
+
+
+
